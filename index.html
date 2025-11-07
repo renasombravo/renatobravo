@@ -1,124 +1,91 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R�dio DJ Renato Bravo!</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rádio Força e Fé no Brasil USA</title>
+  <link rel="icon" type="image/png" href="https://yt3.googleusercontent.com/AP1eM6IG0vvazUs7d_fjkChAMUw6creW2G2qMcR1-b0iZGuBv-N4Xvjn2J5hzvtp_cIIk1R-hA=s160-c-k-c0x00ffffff-no-rj">
   <style>
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      height: 100%;
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to bottom, #000000, #1a1a1a);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(to bottom, #000, #111);
       color: #fff;
-    }
-
-    .player-container {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
       text-align: center;
     }
-
-    .player-background {
-      width: 100%;
-      height: 50%;
-      background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200&h=800&fit=crop');
-      background-size: cover;
-      background-position: center;
+    header {
+      background-color: #111;
+      padding: 25px 15px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.5);
     }
-
-    .player-title {
-      font-size: 2em;
-      margin: 20px 0 10px;
+    img.logo {
+      width: 120px;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
     }
-
-    .player-schedule {
-      font-size: 1.2em;
+    h1 {
+      font-size: 1.9em;
+      margin-top: 15px;
+      color: #ff3333;
+      text-shadow: 1px 1px 5px #000;
+    }
+    main {
+      padding: 30px 10px;
+    }
+    p {
+      font-size: 1.1em;
       margin-bottom: 20px;
     }
-
-    .player-controls {
-      display: flex;
-      gap: 20px;
+    audio {
+      width: 80%;
+      max-width: 500px;
       margin: 20px 0;
     }
-
-    .player-button {
-      padding: 15px 30px;
-      font-size: 1em;
-      background-color: #0079FF;
-      border: none;
-      border-radius: 5px;
+    a.whatsapp {
+      background-color: #25D366;
       color: white;
-      cursor: pointer;
-      transition: background 0.3s;
+      padding: 10px 25px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+      margin-top: 10px;
     }
-
-    .player-button:hover {
-      background-color: #005fcc;
+    a.whatsapp:hover {
+      background-color: #1da851;
     }
-
-    .volume-bar {
-      width: 80%;
-      height: 8px;
-      background-color: #0079FF;
-      margin-top: 30px;
-    }
-
-    @media (max-width: 600px) {
-      .player-title {
-        font-size: 1.5em;
-      }
-
-      .player-button {
-        padding: 10px 20px;
-        font-size: 0.9em;
-      }
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 0.9em;
+      background-color: #0a0a0a;
+      color: #bbb;
     }
   </style>
 </head>
 <body>
+  <header>
+    <img src="https://yt3.googleusercontent.com/AP1eM6IG0vvazUs7d_fjkChAMUw6creW2G2qMcR1-b0iZGuBv-N4Xvjn2J5hzvtp_cIIk1R-hA=s160-c-k-c0x00ffffff-no-rj" class="logo" alt="Logo Força e Fé">
+    <h1>Rádio Força e Fé no Brasil USA</h1>
+  </header>
 
-<div class="player-container">
-  <div class="player-background"></div>
+  <main>
+    <p>?? Transmitindo fé, esperança e boa música 24 horas por dia!</p>
 
-  <div class="player-title">DJ Renato Bravo Ao Vivo</div>
-  <div class="player-schedule">12:00 - 13:59</div>
+    <audio id="radioPlayer" controls autoplay>
+      <source src="https://seu-servidor-de-stream-aqui" type="audio/mpeg">
+      Seu navegador não suporta áudio ao vivo.
+    </audio>
 
-  <div class="player-controls">
-    <button id="playBtn" class="player-button">? OUVIR</button>
-    <button id="pauseBtn" class="player-button" style="display: none;">? PARAR</button>
-  </div>
+    <br>
+    <a class="whatsapp" 
+       href="https://api.whatsapp.com/send?text=??%20Ouça%20a%20Rádio%20Força%20e%20Fé%20no%20Brasil%20USA!%20https://renasombravo.github.io/radio-forca-e-fe/" 
+       target="_blank">?? Compartilhar no WhatsApp</a>
+  </main>
 
-  <audio id="radioPlayer">
-    <source src="https://servidor26-5.brlogic.com:8038/live?source=website" type="audio/mpeg">
-    Seu navegador n�o suporta �udio HTML5.
-  </audio>
-
-  <div class="volume-bar"></div>
-</div>
-
-<script>
-  const audio = document.getElementById('radioPlayer');
-  const playBtn = document.getElementById('playBtn');
-  const pauseBtn = document.getElementById('pauseBtn');
-
-  playBtn.addEventListener('click', () => {
-    audio.play();
-    playBtn.style.display = 'none';
-    pauseBtn.style.display = 'inline-block';
-  });
-
-  pauseBtn.addEventListener('click', () => {
-    audio.pause();
-    pauseBtn.style.display = 'none';
-    playBtn.style.display = 'inline-block';
-  });
-</script>
-
+  <footer>
+    © 2025 Rádio Força e Fé no Brasil USA — Produção: Renato Bravo ???
+  </footer>
 </body>
 </html>
